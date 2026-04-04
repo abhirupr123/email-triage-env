@@ -33,6 +33,9 @@ Desktop.ini
 *.key
 *.pem
 
+# Cloned repos
+email-triage-env/
+
 # Testing / debugging artifacts
 diagnose.py
 test_*.py
