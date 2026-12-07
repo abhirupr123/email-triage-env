@@ -1,9 +1,9 @@
-name: EmailTriageEnv
-version: 1.0.0
+name: indic-support-triage
+version: 2.0.0
 description: >
-  A real-world customer support email triage environment where AI agents
-  classify, prioritize, route, and respond to support emails.
-  Features 3 graded tasks (easy/medium/hard) with deterministic scoring.
+  indic-support-triage. Support-email triage with an English control set
+  and an Indian fintech task. Started as an OpenEnv hackathon submission;
+  the git repository name is still email-triage-env. Deterministic grader.
 spec_version: 1
 type: environment
 runtime: docker
