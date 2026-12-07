@@ -36,8 +36,7 @@ Desktop.ini
 # Cloned repos
 email-triage-env/
 
-# Testing / debugging artifacts
+# Local debugging scripts from the hackathon. Tests live in tests/ and are tracked.
 diagnose.py
-test_*.py
 final_check.py
 *.log

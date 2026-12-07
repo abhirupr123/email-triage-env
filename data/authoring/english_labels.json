@@ -1,0 +1,152 @@
+{
+  "email_001": {
+    "category": "billing",
+    "priority": "low",
+    "department": "billing_dept"
+  },
+  "email_002": {
+    "category": "technical",
+    "priority": "high",
+    "department": "tech_support"
+  },
+  "email_003": {
+    "category": "general",
+    "priority": "low",
+    "department": "general_support"
+  },
+  "email_004": {
+    "category": "complaint",
+    "priority": "medium",
+    "department": "escalation_team"
+  },
+  "email_005": {
+    "category": "feature_request",
+    "priority": "low",
+    "department": "product_team"
+  },
+  "email_006": {
+    "category": "billing",
+    "priority": "high",
+    "department": "billing_dept"
+  },
+  "email_007": {
+    "category": "technical",
+    "priority": "high",
+    "department": "tech_support"
+  },
+  "email_008": {
+    "category": "technical",
+    "priority": "medium",
+    "department": "tech_support"
+  },
+  "email_009": {
+    "category": "technical",
+    "priority": "urgent",
+    "department": "escalation_team"
+  },
+  "email_010": {
+    "category": "general",
+    "priority": "low",
+    "department": "general_support"
+  },
+  "email_011": {
+    "category": "billing",
+    "priority": "medium",
+    "department": "billing_dept"
+  },
+  "email_012": {
+    "category": "technical",
+    "priority": "high",
+    "department": "tech_support"
+  },
+  "email_013": {
+    "category": "complaint",
+    "priority": "high",
+    "department": "escalation_team"
+  },
+  "email_014": {
+    "category": "general",
+    "priority": "medium",
+    "department": "general_support"
+  },
+  "email_015": {
+    "category": "feature_request",
+    "priority": "low",
+    "department": "product_team"
+  },
+  "email_016": {
+    "category": "complaint",
+    "priority": "urgent",
+    "department": "escalation_team"
+  },
+  "email_017": {
+    "category": "complaint",
+    "priority": "urgent",
+    "department": "escalation_team"
+  },
+  "email_018": {
+    "category": "technical",
+    "priority": "urgent",
+    "department": "escalation_team"
+  },
+  "email_019": {
+    "category": "technical",
+    "priority": "high",
+    "department": "tech_support"
+  },
+  "email_020": {
+    "category": "complaint",
+    "priority": "urgent",
+    "department": "escalation_team"
+  },
+  "email_021": {
+    "category": "billing",
+    "priority": "medium",
+    "department": "billing_dept"
+  },
+  "email_022": {
+    "category": "technical",
+    "priority": "urgent",
+    "department": "escalation_team"
+  },
+  "email_023": {
+    "category": "complaint",
+    "priority": "urgent",
+    "department": "escalation_team"
+  },
+  "email_024": {
+    "category": "feature_request",
+    "priority": "medium",
+    "department": "product_team"
+  },
+  "email_025": {
+    "category": "technical",
+    "priority": "urgent",
+    "department": "escalation_team"
+  },
+  "email_026": {
+    "category": "billing",
+    "priority": "high",
+    "department": "billing_dept"
+  },
+  "email_027": {
+    "category": "complaint",
+    "priority": "urgent",
+    "department": "escalation_team"
+  },
+  "email_028": {
+    "category": "technical",
+    "priority": "urgent",
+    "department": "tech_support"
+  },
+  "email_029": {
+    "category": "technical",
+    "priority": "high",
+    "department": "tech_support"
+  },
+  "email_030": {
+    "category": "technical",
+    "priority": "high",
+    "department": "tech_support"
+  }
+}

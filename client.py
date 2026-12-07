@@ -41,6 +41,7 @@ class EmailTriageEnv:
         self.base_url = base_url.rstrip("/")
         self._client = httpx.AsyncClient(base_url=self.base_url, timeout=60.0)
         self._container_id: Optional[str] = None
+        self.session_id: Optional[str] = None
 
     # ── Factory: Docker image ─────────────────────────────────────────
     @classmethod
@@ -80,10 +81,15 @@ class EmailTriageEnv:
         return instance
 
     # ── Core API ──────────────────────────────────────────────────────
-    async def reset(self, task_id: str = "easy") -> ClientResetResult:
-        resp = await self._client.post("/reset", params={"task_id": task_id})
+    async def reset(self, task_id: str = "easy", mode: str = "eval") -> ClientResetResult:
+        resp = await self._client.post(
+            "/reset",
+            params={"task_id": task_id, "mode": mode},
+            headers=self._session_headers(),
+        )
         resp.raise_for_status()
         data = resp.json()
+        self.session_id = data.get("session_id") or resp.headers.get("x-session-id")
         obs = EmailTriageObservation(**data["observation"])
         return ClientResetResult(
             observation=obs,
@@ -91,8 +97,17 @@ class EmailTriageEnv:
             done=data.get("done", False),
         )
 
+    def _session_headers(self) -> Dict[str, str]:
+        if not self.session_id:
+            return {}
+        return {"X-Session-Id": self.session_id}
+
     async def step(self, action: EmailTriageAction) -> ClientStepResult:
-        resp = await self._client.post("/step", json=action.model_dump())
+        resp = await self._client.post(
+            "/step",
+            json=action.model_dump(mode="json"),
+            headers=self._session_headers(),
+        )
         resp.raise_for_status()
         data = resp.json()
         obs = EmailTriageObservation(**data["observation"])
@@ -104,7 +119,7 @@ class EmailTriageEnv:
         )
 
     async def get_state(self) -> Dict[str, Any]:
-        resp = await self._client.get("/state")
+        resp = await self._client.get("/state", headers=self._session_headers())
         resp.raise_for_status()
         return resp.json()
 
@@ -114,7 +129,7 @@ class EmailTriageEnv:
         return resp.json()
 
     async def get_score(self) -> float:
-        resp = await self._client.get("/grader")
+        resp = await self._client.get("/grader", headers=self._session_headers())
         resp.raise_for_status()
         return resp.json().get("score", 0.0)
 

@@ -1,13 +1,19 @@
 """
-Inference Script — Email Triage Environment
-============================================
-MANDATORY
-- Environment variables:
-    API_BASE_URL   The API endpoint for the LLM.
-    MODEL_NAME     The model identifier to use for inference.
-    HF_TOKEN       Your Hugging Face / API key.
-    LOCAL_IMAGE_NAME  (optional) Docker image name for containerised execution.
-    ENV_URL           (optional) Direct URL to a running server (default: http://localhost:7860).
+Inference script for indic-support-triage (repo name: email-triage-env).
+
+Calls an OpenAI-compatible endpoint at temperature 0 with the prompt in
+server/prompt.py. The server is reset in eval mode, so step feedback does
+not contain gold labels and is not appended to the next prompt.
+
+The hackathon baseline used temperature 0.3 against grader v1. Those scores
+are not comparable to a run of this script.
+
+Environment variables:
+    API_BASE_URL      OpenAI-compatible base URL.
+    MODEL_NAME        Model id.
+    HF_TOKEN          API key (OPENAI_API_KEY is also read by scripts/leaderboard.py).
+    LOCAL_IMAGE_NAME  Optional Docker image for containerised execution.
+    ENV_URL           Running server (default http://localhost:7860).
 
 STDOUT FORMAT
     [START] task=<task_name> env=<benchmark> model=<model_name>
@@ -18,13 +24,13 @@ STDOUT FORMAT
 import asyncio
 import json
 import os
-import textwrap
 from typing import List, Optional
 
 from openai import OpenAI
 
 from client import EmailTriageEnv
 from models import EmailTriageAction
+from server.prompt import SYSTEM_PROMPT, user_prompt
 
 # ── Configuration ─────────────────────────────────────────────────────
 API_BASE_URL = os.getenv("API_BASE_URL", "https://router.huggingface.co/v1")
@@ -33,48 +39,13 @@ HF_TOKEN = os.getenv("HF_TOKEN")
 LOCAL_IMAGE_NAME = os.getenv("LOCAL_IMAGE_NAME")
 ENV_URL = os.getenv("ENV_URL", "http://localhost:7860")
 BENCHMARK = "email_triage"
-TASK_IDS = ["easy", "medium", "hard"]
+TASK_IDS = ["easy", "medium", "hard", "indic_fintech"]
 MAX_RETRIES = 2
-TEMPERATURE = 0.3
-MAX_TOKENS = 600
+# The published hackathon numbers used temperature 0.3 on grader v1.
+# Reproducible runs use the leaderboard prompt at temperature 0.
+TEMPERATURE = 0.0
+MAX_TOKENS = 700
 LLM_TIMEOUT = 30.0
-
-SYSTEM_PROMPT = textwrap.dedent("""\
-You are a customer support email triage agent. For each email you receive,
-you must analyse it and output a JSON object with these fields:
-
-{
-    "category": one of "billing", "technical", "general", "complaint", "feature_request",
-    "priority": one of "low", "medium", "high", "urgent",
-    "department": one of "billing_dept", "tech_support", "general_support", "escalation_team", "product_team",
-    "response": "A professional, empathetic response addressing the customer's concerns."
-}
-
-Guidelines:
-- billing: invoices, charges, refunds, subscriptions, pricing errors
-- technical: bugs, outages, setup issues, integrations, data loss, security
-- general: product info, pricing inquiries, how-to questions
-- complaint: dissatisfaction, poor experience, escalation demands, legal threats
-- feature_request: new capabilities, improvements, enhancements
-
-Priority rules:
-- urgent: security incidents, total outages, legal/compliance deadlines, data loss
-- high: blocking issues, financial errors, enterprise customers with SLA
-- medium: non-blocking bugs, standard requests needing attention
-- low: informational, feature requests, minor questions
-
-Department routing:
-- billing_dept: all billing/payment/invoice/refund issues
-- tech_support: bugs, technical setup, integrations, data issues
-- general_support: general inquiries, pricing questions, product info
-- escalation_team: complaints, security incidents, SLA breaches, legal concerns
-- product_team: feature requests, improvement suggestions
-
-For the response field: write a professional, empathetic reply that acknowledges the
-customer's concern, explains next steps, and offers help. Always be respectful.
-
-Output ONLY the JSON object, no markdown fences, no extra text.
-""")
 
 
 # ── Structured logging ────────────────────────────────────────────────
@@ -106,25 +77,19 @@ def log_end(
 
 # ── LLM interaction ──────────────────────────────────────────────────
 def build_user_prompt(obs: dict, task_id: str) -> str:
-    lines = [
-        f"Task: {task_id}",
-        f"Email ID: {obs['email_id']}",
-        f"From: {obs['sender']}",
-        f"Date: {obs['timestamp']}",
-        f"Subject: {obs['subject']}",
-        "",
-        obs["body"],
-    ]
-    if obs.get("require_response"):
-        lines.append("\nIMPORTANT: You MUST include a 'response' field with a drafted customer reply.")
-    else:
-        lines.append("\nNote: A drafted response is optional but may improve your score.")
-    if obs.get("feedback"):
-        lines.append(f"\nFeedback from previous action: {obs['feedback']}")
-    return "\n".join(lines)
+    # Leaderboard prompt. Feedback is not appended: eval mode has no gold
+    # labels, and feeding even right/wrong into the next email is a leak
+    # across the episode.
+    return user_prompt(obs, task_id)
 
 
-def parse_llm_output(text: str, email_id: str) -> EmailTriageAction:
+def _label_defaults(task_id: str) -> tuple[str, str, str]:
+    if task_id == "indic_fintech":
+        return "how_to", "low", "cx_general"
+    return "general", "medium", "general_support"
+
+
+def parse_llm_output(text: str, email_id: str, task_id: str) -> EmailTriageAction:
     cleaned = text.strip()
     if cleaned.startswith("```"):
         cleaned = cleaned.split("\n", 1)[-1]
@@ -133,11 +98,12 @@ def parse_llm_output(text: str, email_id: str) -> EmailTriageAction:
         cleaned = cleaned.strip()
 
     data = json.loads(cleaned)
+    category, priority, department = _label_defaults(task_id)
     return EmailTriageAction(
         email_id=email_id,
-        category=data.get("category", "general"),
-        priority=data.get("priority", "medium"),
-        department=data.get("department", "general_support"),
+        category=data.get("category", category),
+        priority=data.get("priority", priority),
+        department=data.get("department", department),
         response=data.get("response"),
     )
 
@@ -160,24 +126,25 @@ def get_model_action(
                 timeout=LLM_TIMEOUT,
             )
             text = (completion.choices[0].message.content or "").strip()
-            return parse_llm_output(text, obs["email_id"])
+            return parse_llm_output(text, obs["email_id"], task_id)
         except json.JSONDecodeError:
             if attempt == MAX_RETRIES:
-                return _fallback_action(obs["email_id"])
+                return _fallback_action(obs["email_id"], task_id)
             continue
         except Exception:
             if attempt == MAX_RETRIES:
-                return _fallback_action(obs["email_id"])
-    return _fallback_action(obs["email_id"])
+                return _fallback_action(obs["email_id"], task_id)
+    return _fallback_action(obs["email_id"], task_id)
 
 
-def _fallback_action(email_id: str) -> EmailTriageAction:
+def _fallback_action(email_id: str, task_id: str) -> EmailTriageAction:
+    category, priority, department = _label_defaults(task_id)
     return EmailTriageAction(
         email_id=email_id,
-        category="general",
-        priority="medium",
-        department="general_support",
-        response="Thank you for reaching out. We have received your message and a team member will review it shortly.",
+        category=category,
+        priority=priority,
+        department=department,
+        response="",
     )
 
 
@@ -203,7 +170,7 @@ async def run_task(
     success = False
 
     try:
-        result = await env.reset(task_id=task_id)
+        result = await env.reset(task_id=task_id, mode="eval")
         obs = result.observation
 
         while not obs.done:

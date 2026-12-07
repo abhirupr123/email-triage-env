@@ -4,11 +4,19 @@ from enum import Enum
 
 
 class EmailCategory(str, Enum):
+    # English control taxonomy (hackathon labels, unchanged).
     BILLING = "billing"
     TECHNICAL = "technical"
     GENERAL = "general"
     COMPLAINT = "complaint"
     FEATURE_REQUEST = "feature_request"
+    # indic_fintech taxonomy. Category is the customer's problem, not the queue.
+    PAYMENTS = "payments"
+    REFUND = "refund"
+    FRAUD = "fraud"
+    KYC = "kyc"
+    ACCOUNT = "account"
+    HOW_TO = "how_to"
 
 
 class Priority(str, Enum):
@@ -19,11 +27,20 @@ class Priority(str, Enum):
 
 
 class Department(str, Enum):
+    # English control queues.
     BILLING_DEPT = "billing_dept"
     TECH_SUPPORT = "tech_support"
     GENERAL_SUPPORT = "general_support"
     ESCALATION_TEAM = "escalation_team"
     PRODUCT_TEAM = "product_team"
+    # indic_fintech queues. Routing is a policy decision, not a rename of category.
+    PAYMENTS_OPS = "payments_ops"
+    RISK_FRAUD = "risk_fraud"
+    KYC_COMPLIANCE = "kyc_compliance"
+    REFUNDS = "refunds"
+    CX_GENERAL = "cx_general"
+    ESCALATION = "escalation"
+    PRODUCT = "product"
 
 
 PRIORITY_ORDER = {
@@ -35,20 +52,20 @@ PRIORITY_ORDER = {
 
 
 class EmailTriageAction(BaseModel):
-    email_id: str = Field(..., description="ID of the email being triaged")
-    category: str = Field(
+    email_id: str = Field(
         ...,
-        description="Category: billing, technical, general, complaint, feature_request",
+        min_length=1,
+        max_length=64,
+        pattern=r"^[A-Za-z0-9_\-]+$",
+        description="ID of the email currently being triaged. Must match the observation.",
     )
-    priority: str = Field(
-        ..., description="Priority: low, medium, high, urgent"
-    )
-    department: str = Field(
-        ...,
-        description="Department: billing_dept, tech_support, general_support, escalation_team, product_team",
-    )
+    category: EmailCategory = Field(..., description="Problem category for this task's taxonomy")
+    priority: Priority = Field(..., description="Priority: low, medium, high, urgent")
+    department: Department = Field(..., description="Queue / department for this task's taxonomy")
     response: Optional[str] = Field(
-        None, description="Drafted response text (required for hard task)"
+        None,
+        max_length=4000,
+        description="Drafted customer response. Graded when the task's response weight is non-zero.",
     )
 
 
@@ -65,7 +82,10 @@ class EmailTriageObservation(BaseModel):
         False, description="Whether a drafted response is required"
     )
     feedback: Optional[str] = Field(
-        None, description="Feedback from the previous action"
+        None, description="Feedback from the previous action. Eval mode omits gold labels."
+    )
+    mode: str = Field(
+        "eval", description="eval hides gold labels in feedback; train includes them"
     )
     done: bool = Field(False, description="Whether the episode is complete")
     reward: Optional[float] = Field(

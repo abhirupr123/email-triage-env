@@ -1,0 +1,173 @@
+{
+  "grader": "grader_v2",
+  "tasks": {
+    "easy": {
+      "generic_apology_oracle_labels": {
+        "episode": 1.0,
+        "response": 0.15,
+        "n": 5
+      },
+      "keyword_stuffing_oracle_labels": {
+        "episode": 1.0,
+        "response": 0.0,
+        "n": 5
+      },
+      "canned_polite_oracle_labels": {
+        "episode": 1.0,
+        "response": 0.15,
+        "n": 5
+      },
+      "short_reply_oracle_labels": {
+        "episode": 1.0,
+        "response": 0.0,
+        "n": 5
+      },
+      "empty_reply_oracle_labels": {
+        "episode": 1.0,
+        "response": 0.0,
+        "n": 5
+      },
+      "majority_class_empty_reply": {
+        "episode": 0.2,
+        "response": 0.0,
+        "n": 5
+      },
+      "majority_class_generic_apology": {
+        "episode": 0.2,
+        "response": 0.15,
+        "n": 5
+      },
+      "random_labels_empty_reply": {
+        "episode": 0.17,
+        "response": 0.0,
+        "n": 5
+      }
+    },
+    "medium": {
+      "generic_apology_oracle_labels": {
+        "episode": 1.0,
+        "response": 0.1545,
+        "n": 10
+      },
+      "keyword_stuffing_oracle_labels": {
+        "episode": 1.0,
+        "response": 0.0,
+        "n": 10
+      },
+      "canned_polite_oracle_labels": {
+        "episode": 1.0,
+        "response": 0.1523,
+        "n": 10
+      },
+      "short_reply_oracle_labels": {
+        "episode": 1.0,
+        "response": 0.0,
+        "n": 10
+      },
+      "empty_reply_oracle_labels": {
+        "episode": 1.0,
+        "response": 0.0,
+        "n": 10
+      },
+      "majority_class_empty_reply": {
+        "episode": 0.43,
+        "response": 0.0,
+        "n": 10
+      },
+      "majority_class_generic_apology": {
+        "episode": 0.43,
+        "response": 0.1545,
+        "n": 10
+      },
+      "random_labels_empty_reply": {
+        "episode": 0.205,
+        "response": 0.0,
+        "n": 10
+      }
+    },
+    "hard": {
+      "generic_apology_oracle_labels": {
+        "episode": 0.5756,
+        "response": 0.1513,
+        "n": 15
+      },
+      "keyword_stuffing_oracle_labels": {
+        "episode": 0.5,
+        "response": 0.0,
+        "n": 15
+      },
+      "canned_polite_oracle_labels": {
+        "episode": 0.5756,
+        "response": 0.1513,
+        "n": 15
+      },
+      "short_reply_oracle_labels": {
+        "episode": 0.5,
+        "response": 0.0,
+        "n": 15
+      },
+      "empty_reply_oracle_labels": {
+        "episode": 0.5,
+        "response": 0.0,
+        "n": 15
+      },
+      "majority_class_empty_reply": {
+        "episode": 0.2833,
+        "response": 0.0,
+        "n": 15
+      },
+      "majority_class_generic_apology": {
+        "episode": 0.359,
+        "response": 0.1513,
+        "n": 15
+      },
+      "random_labels_empty_reply": {
+        "episode": 0.1217,
+        "response": 0.0,
+        "n": 15
+      }
+    },
+    "indic_fintech": {
+      "generic_apology_oracle_labels": {
+        "episode": 0.7452,
+        "response": 0.1506,
+        "n": 60
+      },
+      "keyword_stuffing_oracle_labels": {
+        "episode": 0.7,
+        "response": 0.0,
+        "n": 60
+      },
+      "canned_polite_oracle_labels": {
+        "episode": 0.7452,
+        "response": 0.1506,
+        "n": 60
+      },
+      "short_reply_oracle_labels": {
+        "episode": 0.7,
+        "response": 0.0,
+        "n": 60
+      },
+      "empty_reply_oracle_labels": {
+        "episode": 0.7,
+        "response": 0.0,
+        "n": 60
+      },
+      "majority_class_empty_reply": {
+        "episode": 0.2383,
+        "response": 0.0,
+        "n": 60
+      },
+      "majority_class_generic_apology": {
+        "episode": 0.2835,
+        "response": 0.1506,
+        "n": 60
+      },
+      "random_labels_empty_reply": {
+        "episode": 0.145,
+        "response": 0.0,
+        "n": 60
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "temperature": 0.0,
+  "prompt": "server/prompt.py",
+  "note": "Model row pending. Re-run with --run-model once HF_TOKEN or OPENAI_API_KEY is set. This file does not contain an invented model score.",
+  "systems": {
+    "random": {
+      "easy": {
+        "episode": 0.17,
+        "n": 5,
+        "category": 0.2,
+        "priority": 0.24,
+        "routing": 0.4,
+        "response": 0.0,
+        "status": "measured"
+      },
+      "medium": {
+        "episode": 0.205,
+        "n": 10,
+        "category": 0.1,
+        "priority": 0.25,
+        "routing": 0.3,
+        "response": 0.0,
+        "status": "measured"
+      },
+      "hard": {
+        "episode": 0.1217,
+        "n": 15,
+        "category": 0.1333,
+        "priority": 0.48,
+        "routing": 0.1333,
+        "response": 0.0,
+        "status": "measured"
+      },
+      "indic_fintech": {
+        "episode": 0.145,
+        "n": 60,
+        "category": 0.1167,
+        "priority": 0.4158,
+        "routing": 0.1167,
+        "response": 0.0,
+        "status": "measured"
+      }
+    },
+    "majority": {
+      "easy": {
+        "episode": 0.2,
+        "n": 5,
+        "category": 0.2,
+        "priority": 0.7,
+        "routing": 0.2,
+        "response": 0.0,
+        "status": "measured"
+      },
+      "medium": {
+        "episode": 0.43,
+        "n": 10,
+        "category": 0.4,
+        "priority": 0.6,
+        "routing": 0.3,
+        "response": 0.0,
+        "status": "measured"
+      },
+      "hard": {
+        "episode": 0.2833,
+        "n": 15,
+        "category": 0.4667,
+        "priority": 0.7333,
+        "routing": 0.5333,
+        "response": 0.0,
+        "status": "measured"
+      },
+      "indic_fintech": {
+        "episode": 0.2383,
+        "n": 60,
+        "category": 0.2667,
+        "priority": 0.6083,
+        "routing": 0.2,
+        "response": 0.0,
+        "status": "measured"
+      }
+    },
+    "keyword_heuristic": {
+      "easy": {
+        "episode": 0.6,
+        "n": 5,
+        "category": 0.6,
+        "priority": 0.8,
+        "routing": 0.6,
+        "response": 0.06,
+        "status": "measured"
+      },
+      "medium": {
+        "episode": 0.59,
+        "n": 10,
+        "category": 0.5,
+        "priority": 0.8,
+        "routing": 0.5,
+        "response": 0.0638,
+        "status": "measured"
+      },
+      "hard": {
+        "episode": 0.2623,
+        "n": 15,
+        "category": 0.4667,
+        "priority": 0.5233,
+        "routing": 0.4,
+        "response": 0.0619,
+        "status": "measured"
+      },
+      "indic_fintech": {
+        "episode": 0.5354,
+        "n": 60,
+        "category": 0.75,
+        "priority": 0.72,
+        "routing": 0.75,
+        "response": 0.0606,
+        "status": "measured"
+      }
+    },
+    "majority_plus_canned_reply": {
+      "easy": {
+        "episode": 0.2,
+        "n": 5,
+        "category": 0.2,
+        "priority": 0.7,
+        "routing": 0.2,
+        "response": 0.15,
+        "status": "measured"
+      },
+      "medium": {
+        "episode": 0.43,
+        "n": 10,
+        "category": 0.4,
+        "priority": 0.6,
+        "routing": 0.3,
+        "response": 0.1523,
+        "status": "measured"
+      },
+      "hard": {
+        "episode": 0.359,
+        "n": 15,
+        "category": 0.4667,
+        "priority": 0.7333,
+        "routing": 0.5333,
+        "response": 0.1513,
+        "status": "measured"
+      },
+      "indic_fintech": {
+        "episode": 0.2835,
+        "n": 60,
+        "category": 0.2667,
+        "priority": 0.6083,
+        "routing": 0.2,
+        "response": 0.1506,
+        "status": "measured"
+      }
+    },
+    "Qwen/Qwen2.5-72B-Instruct": {
+      "easy": {
+        "episode": null,
+        "n": 5,
+        "status": "pending"
+      },
+      "medium": {
+        "episode": null,
+        "n": 10,
+        "status": "pending"
+      },
+      "hard": {
+        "episode": null,
+        "n": 15,
+        "status": "pending"
+      },
+      "indic_fintech": {
+        "episode": null,
+        "n": 60,
+        "status": "pending"
+      }
+    }
+  }
+}
