@@ -9,7 +9,7 @@ tags:
   - openenv
 ---
 
-# indic-support-triage
+# Indic-support-triage
 
 A support-email triage environment. The git repository is still `email-triage-env`. The display name is **indic-support-triage**.
 
